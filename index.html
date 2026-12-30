@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MC皮肤工坊 · 把你的角色装进方块世界</title>
+<meta name="description" content="MC皮肤工坊：上传一张角色图，AI 与本地双引擎生成 64/128 高清 Minecraft 皮肤，支持网易式六层叠层、残缺美学、49 种海报动作与三端下载（Windows / Android / Linux）。">
+<meta name="theme-color" content="#f7f3e6">
+<link rel="icon" type="image/png" href="assets/app-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 像素图标符号 -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-win" viewBox="0 0 24 24">
+    <rect x="2" y="4" width="9" height="7" fill="currentColor"/><rect x="13" y="4" width="9" height="7" fill="currentColor"/>
+    <rect x="2" y="13" width="9" height="7" fill="currentColor"/><rect x="13" y="13" width="9" height="7" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-android" viewBox="0 0 24 24">
+    <path d="M5 10h14v9H5z" fill="currentColor"/><rect x="7" y="6" width="10" height="4" fill="currentColor"/>
+    <rect x="4" y="11" width="2" height="6" fill="currentColor"/><rect x="18" y="11" width="2" height="6" fill="currentColor"/>
+    <rect x="7" y="19" width="3" height="3" fill="currentColor"/><rect x="14" y="19" width="3" height="3" fill="currentColor"/>
+    <rect x="8" y="12" width="2" height="2" fill="#fff"/><rect x="14" y="12" width="2" height="2" fill="#fff"/>
+    <rect x="6" y="2" width="2" height="3" fill="currentColor"/><rect x="16" y="2" width="2" height="3" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24">
+    <rect x="8" y="3" width="8" height="9" fill="currentColor"/><rect x="6" y="11" width="12" height="9" fill="currentColor"/>
+    <rect x="9" y="6" width="2" height="2" fill="#fff"/><rect x="13" y="6" width="2" height="2" fill="#fff"/>
+    <rect x="11" y="9" width="2" height="2" fill="#f6c84c"/>
+    <rect x="7" y="20" width="4" height="2" fill="currentColor"/><rect x="13" y="20" width="4" height="2" fill="currentColor"/>
+    <rect x="4" y="13" width="2" height="5" fill="currentColor"/><rect x="18" y="13" width="2" height="5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24">
+    <path d="M11 3h3v10h4l-5.5 7L7 13h4z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M3 12h4v4h4v4h4v-4h4v-4h4V8h-4v4h-4v4h-4v-4H7v-4H3z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-close" viewBox="0 0 24 24">
+    <path d="M4 4h4v4h4v4h4V8h4V4h-4v4h-4v4h4v4h4v4h-4v-4h-4v-4h-4v4H4v4h4v-4h4v-4H8V8H4z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <path d="M8 3h11v14h-4v4H8v-4H4V7h4zm2 2v12h7V5zm-4 4v8h2V9z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav-row">
+    <a class="brand" href="#top" aria-label="MC皮肤工坊首页">
+      <svg class="brand-mark" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="14" fill="#79c97c"/>
+        <rect x="4" y="4" width="56" height="4" fill="#a4e29e"/>
+        <rect x="4" y="16" width="56" height="4" fill="#4d965a"/>
+        <rect x="4" y="20" width="56" height="40" fill="#96643f"/>
+        <rect x="4" y="20" width="56" height="4" fill="#7a4f31"/>
+        <rect x="10" y="28" width="6" height="6" fill="#b07a51"/><rect x="26" y="26" width="6" height="6" fill="#b07a51"/>
+        <rect x="44" y="30" width="6" height="6" fill="#b07a51"/><rect x="14" y="42" width="6" height="6" fill="#774c2f"/>
+        <rect x="34" y="40" width="6" height="6" fill="#b07a51"/><rect x="48" y="46" width="6" height="6" fill="#774c2f"/>
+        <rect x="22" y="48" width="6" height="6" fill="#774c2f"/>
+        <rect x="4" y="4" width="56" height="56" fill="none" stroke="#1f2a22" stroke-width="4"/>
+      </svg>
+      <span class="brand-text">MC皮肤工坊<small>PIXEL SKIN LAB</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#playground">在线试玩</a>
+      <a href="#fun">方块彩蛋</a>
+      <a href="#features">功能亮点</a>
+      <a href="#gallery">作品展示</a>
+      <a href="#download">三端下载</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn btn-primary btn-sm" href="#download">立即下载</a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="playground">
+    <div class="hero-sky-deco" aria-hidden="true">
+      <div class="px-sun"></div>
+      <div class="px-cloud cloud-1"></div>
+      <div class="px-cloud cloud-2"></div>
+      <div class="px-cloud cloud-3"></div>
+      <div class="float-block fb-1"></div>
+      <div class="float-block fb-2"></div>
+      <div class="float-block fb-3"></div>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow-badge reveal"><span class="dot"></span>MINECRAFT 皮肤设计 · 三端可用</div>
+        <h1 class="reveal">把你的角色，<br>装进<span class="hl">方块世界<svg class="hl-line" viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8h24v-4h36v4h24v-4h36v4h24v-4h36v4h24v-4h36v4z" fill="#1f2a22"/></svg></span><span class="cursor-block" aria-hidden="true"></span></h1>
+        <p class="hero-desc reveal">上传一张角色设定图，AI 理解精绘与四套本地像素引擎任你选。一键生成 64 / 128 高清皮肤，还有网易式六层叠层、残缺美学、49 种海报动作和三张专属自动海报。</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary btn-lg" href="#download"><svg class="ic"><use href="#i-arrow"/></svg>免费下载</a>
+          <a class="btn btn-ghost btn-lg" href="#playground-stage"><span class="pixel-play" aria-hidden="true"></span>在线试玩 3D</a>
+        </div>
+        <ul class="hero-stats reveal">
+          <li><strong>5</strong><span>种绘制风格</span></li>
+          <li><strong>128<sup>2</sup></strong><span>高清分辨率</span></li>
+          <li><strong>49</strong><span>种海报动作</span></li>
+          <li><strong>3</strong><span>端全平台</span></li>
+        </ul>
+        <div class="hero-chips reveal">
+          <span><svg class="ic"><use href="#i-check"/></svg>本地生成更安心</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>免登录 · 无广告</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>AI / 离线双模式</span>
+        </div>
+      </div>
+
+      <div class="stage-card reveal" id="playground-stage">
+        <div class="stage-topbar">
+          <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="stage-title">LIVE 3D · 在线试衣间</span>
+          <span class="stage-hd">128×128</span>
+        </div>
+        <div class="stage" id="heroStage">
+          <div class="stage-ground" aria-hidden="true"></div>
+          <div class="stage-canvas"><canvas id="heroCanvas" aria-label="可拖拽旋转的 3D 方块角色预览"></canvas></div>
+          <div class="stage-flag" id="skinLabel">经典 128 · 残缺</div>
+          <div class="stage-hint">拖拽旋转 · 滚轮缩放 · 双击复位</div>
+          <div class="stage-loading" id="stageLoading">正在载入 3D 角色…</div>
+        </div>
+        <div class="stage-controls">
+          <div class="ctrl-group">
+            <span class="ctrl-label">皮肤风格</span>
+            <div class="chip-row" id="skinSwitch" role="group" aria-label="切换示例皮肤">
+              <button class="px-chip is-active" data-skin="0"><i style="--c:#a9b5b9"></i>经典</button>
+              <button class="px-chip" data-skin="1"><i style="--c:#c6b9aa"></i>像素</button>
+              <button class="px-chip" data-skin="2"><i style="--c:#d9c4bd"></i>动漫</button>
+              <button class="px-chip" data-skin="3"><i style="--c:#8fa3ab"></i>扁平</button>
+              <button class="px-chip" data-skin="4"><i style="--c:#b7d0b0"></i>纤细</button>
+            </div>
+          </div>
+          <div class="ctrl-group ctrl-poses">
+            <span class="ctrl-label">实时动作</span>
+            <div class="chip-row" id="poseSwitch" role="group" aria-label="切换实时动作">
+              <button class="px-chip is-active" data-pose="idle">站立</button>
+              <button class="px-chip" data-pose="wave">挥手</button>
+              <button class="px-chip" data-pose="cheer">欢呼</button>
+              <button class="px-chip" data-pose="cast">施法</button>
+              <button class="px-chip" data-pose="run">奔跑</button>
+            </div>
+          </div>
+          <button class="spin-toggle is-on" id="spinToggle" aria-pressed="true"><span class="spin-box"></span>自动旋转</button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-horizon" aria-hidden="true"></div>
+  </section>
+
+  <!-- 方块彩蛋 -->
+  <section class="fun-section" id="fun">
+    <div class="container fun-grid">
+      <div class="fun-copy reveal">
+        <span class="sec-eyebrow">// 01 — 方块彩蛋</span>
+        <h2>挖一挖，<br>掉出<span class="hl-mint">皮肤小秘密</span></h2>
+        <p class="sec-desc">每一块方块里都藏着一个工坊小彩蛋。点击敲碎它，收集全部 12 个，看看你能挖到什么。</p>
+        <div class="dig-panel">
+          <div class="dig-meter-row">
+            <span>已挖掘 <b id="digCount">0</b> / 12</span>
+            <span class="mono" id="digPercent">0%</span>
+          </div>
+          <div class="dig-progress"><span id="digBar"></span></div>
+          <div class="dig-reveal" id="digReveal" aria-live="polite">
+            <div class="dig-reveal-icon">?</div>
+            <div><strong>敲一块试试看</strong><p>草方块、木头、矿石里都有东西。</p></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="digReset">重新铺方块</button>
+        </div>
+      </div>
+      <div class="dig-board reveal" id="digBoard" aria-label="可点击敲碎的像素方块墙"></div>
+    </div>
+  </section>
+
+  <!-- 功能亮点 -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="sec-eyebrow">// 02 — 功能亮点</span>
+        <h2>不只是生成，<br>是一整套<span class="hl-sun">皮肤创作台</span></h2>
+        <p class="sec-desc center">从识图到成品，从 2D 纹理到 3D 展示和海报，全部装进一个干净的小工具里。</p>
+      </div>
+      <div class="bento">
+        <article class="bento-card bento-ai reveal">
+          <div class="bento-head"><span class="bento-tag">AI 精绘</span><h3>看懂你的角色设定</h3></div>
+          <p>选配任意兼容的视觉大模型接口，自动理解发型、刘海、瞳色、五官表情、服装与配饰，再配合 128×128 级精绘还原原图气质。支持补充文字设定，也能完全本地离线生成。</p>
+          <div class="ai-visual" aria-hidden="true">
+            <div class="ai-shot"><img class="src-img" src="assets/source-character.png" alt="角色设定原图"><span>设定原图</span></div>
+            <div class="px-arrow"><i></i><i></i><i></i></div>
+            <div class="ai-shot ai-out"><img src="assets/gallery-anime.png" alt="生成后的 3D 皮肤成品"><span>3D 成品</span></div>
+          </div>
+          <ul class="mini-tags"><li>视觉理解</li><li>主色校正</li><li>发丝 / 衣褶 / 五官精绘</li><li>429 自动重试</li></ul>
+        </article>
+
+        <article class="bento-card bento-engines reveal">
+          <div class="bento-head"><span class="bento-tag">5 种引擎</span><h3>每种风格，都有性格</h3></div>
+          <p>一个角色，五种画风。切换引擎即可对比不同质感，找到最适合的那一版。</p>
+          <ul class="engine-list">
+            <li><span class="eng-dot" style="--a:#96a7ad;--b:#d9e2e4"></span><div><strong>经典</strong><small>均衡还原，百搭耐看</small></div></li>
+            <li><span class="eng-dot" style="--a:#bf8a58;--b:#f1d9a6"></span><div><strong>像素</strong><small>复古色块，颗粒分明</small></div></li>
+            <li><span class="eng-dot" style="--a:#d98b8b;--b:#f6d6c9"></span><div><strong>动漫</strong><small>厚涂光影，分层动漫眼</small></div></li>
+            <li><span class="eng-dot" style="--a:#6fa9b6;--b:#d4edf0"></span><div><strong>扁平</strong><small>利落色面，清爽干净</small></div></li>
+            <li><span class="eng-dot" style="--a:#84b07c;--b:#d9efcf"></span><div><strong>AI 精绘</strong><small>理解设定，细节还原</small></div></li>
+          </ul>
+        </article>
+
+        <article class="bento-card bento-layers reveal">
+          <div class="bento-head"><span class="bento-tag">层叠 & 残缺</span><h3>层次感，从结构开始</h3></div>
+          <p>参考网易高质量皮肤结构：六块外层叠层只做局部细节，头顶与底面留空更轻盈；残缺模式让四肢收窄镂空，搭配悬浮袖口与裤脚。</p>
+          <div class="layer-stack" aria-hidden="true">
+            <span class="ls-bar" style="--w:86%;--c:#7fc47b">帽子 / 发束外层</span>
+            <span class="ls-bar" style="--w:74%;--c:#8ecae6">外套领口 · 门襟</span>
+            <span class="ls-bar" style="--w:62%;--c:#f3c66c">左右袖口叠层</span>
+            <span class="ls-bar" style="--w:50%;--c:#f0a58f">裤腰 · 裤脚荷叶边</span>
+            <span class="ls-bar" style="--w:38%;--c:#c9b3e6">残缺四肢镂空</span>
+          </div>
+          <ul class="mini-tags"><li>64 / 128 高清</li><li>粗 / 细手臂</li><li>含 / 无叠层</li><li>带残缺</li></ul>
+        </article>
+
+        <article class="bento-card bento-poses reveal">
+          <div class="bento-head"><span class="bento-tag">动作 & 海报</span><h3>49 种动作，一键出片</h3></div>
+          <p>实时 3D 预览带弹簧插值，举手投足更自然；生成皮肤时自动产出主视觉、氛围写真、风格定格三张专属海报，预设模板海报独立保存、互不覆盖。</p>
+          <div class="pose-marquee" aria-hidden="true">
+            <div class="pose-track">
+              <span>元气挥手</span><span>魔法释放</span><span>盘腿坐</span><span>侧身回眸</span><span>高冷抱臂</span><span>迎风奔跑</span><span>开心欢呼</span><span>拔刀起手</span><span>抱膝坐</span><span>比心</span>
+              <span>元气挥手</span><span>魔法释放</span><span>盘腿坐</span><span>侧身回眸</span><span>高冷抱臂</span><span>迎风奔跑</span><span>开心欢呼</span><span>拔刀起手</span><span>抱膝坐</span><span>比心</span>
+            </div>
+          </div>
+          <div class="poster-badges"><span>自动海报 × 3</span><span>预设模板海报</span><span>独立保存 PNG</span></div>
+        </article>
+
+        <article class="bento-card bento-platform reveal">
+          <div class="bento-head"><span class="bento-tag">三端 & 隐私</span><h3>电脑手机，都能开工</h3></div>
+          <p>Windows 桌面程序、Android 手机 APK、Linux 便携包共享同一套制作能力。图像处理在你的设备本地完成，只有你主动使用 AI 精绘时才会调用所配置的模型接口。</p>
+          <div class="platform-row" aria-hidden="true">
+            <div class="plat-box p-win"><svg><use href="#i-win"/></svg><span>Windows</span></div>
+            <div class="plat-box p-android"><svg><use href="#i-android"/></svg><span>Android</span></div>
+            <div class="plat-box p-linux"><svg><use href="#i-linux"/></svg><span>Linux</span></div>
+          </div>
+          <p class="privacy-line"><svg class="ic"><use href="#i-check"/></svg>无需注册账号，作品与设置保存在本地</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品展示 -->
+  <section class="section gallery" id="gallery">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="sec-eyebrow">// 03 — 作品展示</span>
+        <h2>五种风格，<span class="hl-peach">一眼心动</span></h2>
+        <p class="sec-desc center">同一张设定图，经过不同引擎和规格生成的真实 3D 渲染效果。点击任意作品可以放大查看。</p>
+      </div>
+      <div class="gallery-grid">
+        <button class="g-card g-classic reveal" data-img="assets/gallery-classic.png" data-title="经典 128×128 · 残缺" data-sub="均衡还原 / 六层叠层 / 残缺四肢">
+          <span class="g-tag">经典 128 · 残缺</span>
+          <img src="assets/gallery-classic.png" alt="经典 128 高清残缺皮肤 3D 渲染" loading="lazy">
+          <span class="g-cap"><strong>经典 · 均衡耐看</strong><small>六层叠层 + 头部发束细节</small></span>
+        </button>
+        <button class="g-card g-pixel reveal" data-img="assets/gallery-pixel.png" data-title="像素 128×128 · 残缺" data-sub="元气挥手 / 复古色块 / 悬浮袖口">
+          <span class="g-tag">像素 128 · 残缺</span>
+          <img src="assets/gallery-pixel.png" alt="像素风 128 高清残缺皮肤 3D 渲染" loading="lazy">
+          <span class="g-cap"><strong>像素 · 复古颗粒</strong><small>挥手姿态，袖口与裤脚层次</small></span>
+        </button>
+        <button class="g-card g-anime reveal" data-img="assets/gallery-anime.png" data-title="动漫 128×128 · 残缺" data-sub="害羞比心 / 厚涂腮红 / 发丝高光">
+          <span class="g-tag">动漫 128 · 残缺</span>
+          <img src="assets/gallery-anime.png" alt="动漫风 128 高清残缺皮肤 3D 渲染" loading="lazy">
+          <span class="g-cap"><strong>动漫 · 柔和光影</strong><small>比心姿态，腮红与衣褶细节</small></span>
+        </button>
+        <button class="g-card g-flat reveal" data-img="assets/gallery-flat.png" data-title="扁平 128×128 · 残缺" data-sub="帅气叉腰 / 清爽色面 / 门襟缝线">
+          <span class="g-tag">扁平 128 · 残缺</span>
+          <img src="assets/gallery-flat.png" alt="扁平风 128 高清残缺皮肤 3D 渲染" loading="lazy">
+          <span class="g-cap"><strong>扁平 · 清爽利落</strong><small>叉腰姿态，干净的色块构成</small></span>
+        </button>
+        <button class="g-card g-slim reveal" data-img="assets/gallery-slim.png" data-title="经典 128×128 · 纤细手臂" data-sub="迎风奔跑 / 纤细规格 / 悬浮外袖">
+          <span class="g-tag">纤细手臂 · 奔跑</span>
+          <img src="assets/gallery-slim.png" alt="纤细手臂规格皮肤 3D 渲染" loading="lazy">
+          <span class="g-cap"><strong>纤细手臂规格</strong><small>奔跑动态，窄臂与悬浮袖口</small></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三步上手 -->
+  <section class="steps-band">
+    <div class="container">
+      <div class="steps-grid">
+        <div class="step-item reveal">
+          <span class="step-num">01</span>
+          <div class="step-icon step-up"><i></i></div>
+          <h3>导入角色图</h3>
+          <p>拖入一张清晰的角色设定图，也可以顺手补充发型、瞳色等文字描述。</p>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="step-item reveal">
+          <span class="step-num">02</span>
+          <div class="step-icon step-slider"><i></i><i></i></div>
+          <h3>选择风格规格</h3>
+          <p>五种风格任选，搭配 64 / 128 高清、粗 / 细手臂、叠层与残缺开关。</p>
+        </div>
+        <div class="step-arrow" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="step-item reveal">
+          <span class="step-num">03</span>
+          <div class="step-icon step-star"><i></i></div>
+          <h3>开始制作</h3>
+          <p>几秒生成皮肤和 3D 预览，自动附赠三张专属海报，随时导出 PNG。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三端下载 -->
+  <section class="section download" id="download">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <span class="sec-eyebrow">// 04 — 三端下载</span>
+        <h2>选择你的设备，<span class="hl-mint">立刻开工</span></h2>
+        <p class="sec-desc center">三个平台全部真实可用、离线运行。下载后无需任何额外环境配置，安装包已经内置所需组件。</p>
+        <div class="safe-pills reveal">
+          <span><svg class="ic"><use href="#i-check"/></svg>本地运行</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>免登录</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>无广告</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>v1.1.0 正式版</span>
+          <span><svg class="ic"><use href="#i-check"/></svg>应用内自动更新</span>
+        </div>
+      </div>
+
+      <div class="dl-grid">
+        <article class="dl-card dl-win reveal">
+          <div class="dl-top">
+            <div class="os-badge"><svg><use href="#i-win"/></svg></div>
+            <div class="os-name"><span class="mono">DESKTOP · X64</span><h3>Windows</h3></div>
+            <span class="dl-rec">推荐</span>
+          </div>
+          <p class="dl-desc">像素风安装向导版：可选择安装位置，按需创建桌面快捷方式，像普通软件一样完成安装。</p>
+          <ul class="dl-points">
+            <li>支持 Windows 10 / 11（64 位）</li>
+            <li>默认安装到当前用户目录，也可自选文件夹</li>
+            <li>可勾选创建桌面快捷方式，无需额外运行库</li>
+            <li>内置更新检测：发现新版本可后台下载并自动覆盖安装</li>
+          </ul>
+          <div class="dl-file-meta"><span>MC-Skin-Workshop-Setup.exe</span><span id="sizeWin">约 92 MB</span></div>
+          <a class="btn btn-primary btn-dl" href="https://37snq2wonyb8byzhh8v.traesite.cn/downloads/MC-Skin-Workshop-Setup.exe" download>
+            <svg class="ic"><use href="#i-arrow"/></svg><span>下载 Windows 安装版</span>
+          </a>
+          <p class="dl-note">若出现 SmartScreen 提示：更多信息 → 仍要运行</p>
+        </article>
+
+        <article class="dl-card dl-android reveal">
+          <div class="dl-top">
+            <div class="os-badge"><svg><use href="#i-android"/></svg></div>
+            <div class="os-name"><span class="mono">MOBILE · ARM64</span><h3>Android</h3></div>
+          </div>
+          <p class="dl-desc">手机端 APK 内置完整引擎，默认横屏双栏布局，右上角可一键切换竖屏；选择图片时直接打开应用内相册，导出时支持另存为，也可以用其他应用（如 MT 管理器）打开或保存。</p>
+          <ul class="dl-points">
+            <li>支持 Android 7.0 及以上（arm64 手机）</li>
+            <li>默认横屏双栏使用，可一键切换横屏 / 竖屏</li>
+            <li>应用内相册缩略图，直接挑选手机照片</li>
+            <li>导出可选下载目录、另存为位置或其他应用</li>
+            <li>内置更新检测：后台下载 APK 后自动调起安装</li>
+          </ul>
+          <div class="dl-file-meta"><span>MC-Skin-Workshop-Android-arm64.apk</span><span id="sizeAndroid">约 37 MB</span></div>
+          <a class="btn btn-primary btn-dl" href="https://37snq2wonyb8byzhh8v.traesite.cn/downloads/MC-Skin-Workshop-Android-arm64.apk" download>
+            <svg class="ic"><use href="#i-arrow"/></svg><span>下载 Android APK</span>
+          </a>
+          <p class="dl-note">安装时请允许浏览器「安装未知来源应用」</p>
+        </article>
+
+        <article class="dl-card dl-linux reveal">
+          <div class="dl-top">
+            <div class="os-badge"><svg><use href="#i-linux"/></svg></div>
+            <div class="os-name"><span class="mono">PORTABLE · X86_64</span><h3>Linux</h3></div>
+          </div>
+          <p class="dl-desc">便携压缩包内置 Python 运行时与所需依赖，解压即可运行，无需联网装包。使用 Chrome / Chromium / Edge 以独立应用窗口打开。</p>
+          <ul class="dl-points">
+            <li>支持主流 x86_64 桌面发行版</li>
+            <li>内置 Python 3.12 + NumPy / Pillow / OpenCV</li>
+            <li>提供应用菜单安装脚本，自动创建快捷方式</li>
+            <li>内置更新检测：后台下载后自动替换文件并重启</li>
+          </ul>
+          <div class="dl-file-meta"><span>MC-Skin-Workshop-Linux-x64.tar.gz</span><span id="sizeLinux">约 178 MB</span></div>
+          <a class="btn btn-primary btn-dl" href="https://37snq2wonyb8byzhh8v.traesite.cn/downloads/MC-Skin-Workshop-Linux-x64.tar.gz" download>
+            <svg class="ic"><use href="#i-arrow"/></svg><span>下载 Linux 便携版</span>
+          </a>
+          <p class="dl-note">建议已安装 Chrome / Chromium / Edge 之一</p>
+        </article>
+      </div>
+
+      <!-- 安装小贴士 -->
+      <div class="install-grid">
+        <div class="install-card reveal">
+          <h4><span class="ins-ico"><svg><use href="#i-win"/></svg></span>Windows 安装步骤</h4>
+          <ol>
+            <li>下载并运行 <code>MC-Skin-Workshop-Setup.exe</code>，若被系统拦截点「更多信息 → 仍要运行」。</li>
+            <li>选择安装位置（可保持默认），按需勾选「创建桌面快捷方式」。</li>
+            <li>点击「开始安装」，完成后可从桌面快捷方式或安装目录启动。</li>
+          </ol>
+        </div>
+        <div class="install-card reveal">
+          <h4><span class="ins-ico"><svg><use href="#i-android"/></svg></span>Android 安装步骤</h4>
+          <ol>
+            <li>在手机浏览器下载 APK，系统提示时允许安装未知来源应用。</li>
+            <li>首次启动等待几秒完成引擎初始化，导入图片时直接从应用内相册选择。</li>
+            <li>导出时可选「保存到下载」「另存为…」或「用其他应用打开」（如 MT 管理器）。</li>
+          </ol>
+        </div>
+        <div class="install-card reveal">
+          <h4><span class="ins-ico"><svg><use href="#i-linux"/></svg></span>Linux 启动命令</h4>
+          <p class="ins-p">解压后进入目录运行启动脚本（无需 root）：</p>
+          <div class="code-block">
+            <pre><code id="linuxCmd">tar -xzf MC-Skin-Workshop-Linux-x64.tar.gz
+cd MC-Skin-Workshop-Linux-x64
+chmod +x launch.sh && ./launch.sh</code></pre>
+            <button class="copy-btn" data-copy-target="linuxCmd" aria-label="复制命令"><svg class="ic"><use href="#i-copy"/></svg><span>复制</span></button>
+          </div>
+          <p class="ins-p small">想加入应用菜单？运行 <code>./安装到应用菜单.sh</code> 即可。</p>
+        </div>
+      </div>
+
+      <!-- 校验值 -->
+      <details class="checksum reveal">
+        <summary>查看安装包 SHA-256 校验值</summary>
+        <div class="checksum-grid">
+          <div class="sum-row"><span>Windows</span><code id="shaWin">3ab36797bd8437a0efa7fcf13574d927ab821ac124ad29c4ee7d8d7854eae2f8</code><button class="copy-btn" data-copy-target="shaWin" aria-label="复制 Windows 校验值"><svg class="ic"><use href="#i-copy"/></svg><span>复制</span></button></div>
+          <div class="sum-row"><span>Android</span><code id="shaAndroid">9a083a6f6a83c80de930fd141c7260ce887e710349aadb53362678ecc978829a</code><button class="copy-btn" data-copy-target="shaAndroid" aria-label="复制 Android 校验值"><svg class="ic"><use href="#i-copy"/></svg><span>复制</span></button></div>
+          <div class="sum-row"><span>Linux</span><code id="shaLinux">508d1bd781c5799199974e64f393857d68a27b28e7634f172277e1436b1c2fc6</code><button class="copy-btn" data-copy-target="shaLinux" aria-label="复制 Linux 校验值"><svg class="ic"><use href="#i-copy"/></svg><span>复制</span></button></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="container faq-wrap">
+      <div class="sec-head center reveal">
+        <span class="sec-eyebrow">// 05 — 常见问题</span>
+        <h2>还有疑问？<span class="hl-sun">这里可能有答案</span></h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>三个平台的版本功能一样吗？</span><i></i></button>
+          <div class="faq-a"><p>核心能力一致：五种制作方式、64/128 高清、叠层与残缺、3D 预览、海报与导出。Windows 与 Android 支持完整交互；Linux 便携版以独立应用窗口运行同一套界面，若系统没有 Chrome / Chromium / Edge 会自动回退到默认浏览器打开。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>制作皮肤需要联网吗？</span><i></i></button>
+          <div class="faq-a"><p>不一定。经典、像素、动漫、扁平四套本地引擎以及海报、3D 预览都可以完全离线运行；只有使用「AI 理解精绘」时，才需要联网调用你自己配置的视觉大模型接口。AI 请求遇到限流会自动重试。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>生成的皮肤能用在 Minecraft / 网易版里吗？</span><i></i></button>
+          <div class="faq-a"><p>可以。导出的 PNG 为标准 64×64 或 64×128 皮肤纹理格式，可直接导入支持自定义皮肤的启动器，或按网易基岩版皮肤包结构使用。128×128 版本为高清纹理，建议在支持高清皮肤的平台上使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>Android 手机安装 APK 要注意什么？</span><i></i></button>
+          <div class="faq-a"><p>APK 适配 arm64-v8a 架构，覆盖绝大多数 2017 年之后的安卓手机，系统要求 Android 7.0 及以上。手机端默认横屏双栏布局，右上角有「转竖屏 / 转横屏」按钮，可随时在横屏与竖屏间切换，并会记住上次的选择。首次启动会解压并初始化本地 Python 引擎，可能需要几秒钟，请耐心等待。点击导入图片时会直接打开应用内相册缩略图（首次需允许照片读取权限）；导出时可以选择保存到系统「下载」目录、另存为其他位置，或用其他应用（例如 MT 管理器、相册、图片编辑工具）打开和保存。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false"><span>我的图片和作品会被上传吗？</span><i></i></button>
+          <div class="faq-a"><p>不会。图片读取、绘制、叠层、3D 渲染与海报生成都在你的设备本地完成，作品保存在本机数据目录中。只有你在「AI 理解精绘」中主动配置并调用第三方模型接口时，图片和提示词才会发送给你所填写的服务商。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-horizon" aria-hidden="true"></div>
+  <div class="container footer-row">
+    <div class="footer-brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="4" y="4" width="56" height="14" fill="#79c97c"/><rect x="4" y="4" width="56" height="4" fill="#a4e29e"/><rect x="4" y="20" width="56" height="40" fill="#96643f"/>
+        <rect x="10" y="28" width="6" height="6" fill="#b07a51"/><rect x="44" y="30" width="6" height="6" fill="#b07a51"/><rect x="22" y="48" width="6" height="6" fill="#774c2f"/>
+        <rect x="4" y="4" width="56" height="56" fill="none" stroke="#1f2a22" stroke-width="4"/>
+      </svg>
+      <div><strong>MC皮肤工坊</strong><p>把你喜欢的角色，变成方块世界里的自己。</p></div>
+    </div>
+    <div class="footer-links">
+      <a href="#playground">在线试玩</a><a href="#features">功能亮点</a><a href="#download">三端下载</a><a href="#faq">常见问题</a>
+    </div>
+    <p class="footer-copy">© 2026 MC皮肤工坊 · 本地运行的皮肤创作工具<br><small>非 Mojang / Microsoft / 网易官方产品，Minecraft 为相应权利方商标。</small></p>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="返回顶部"><svg class="ic"><use href="#i-arrow"/></svg></button>
+
+<!-- 图片放大 -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="作品大图">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lightboxClose" aria-label="关闭大图"><svg class="ic"><use href="#i-close"/></svg></button>
+    <div class="lightbox-stage"><img id="lightboxImg" src="" alt=""></div>
+    <div class="lightbox-cap"><strong id="lightboxTitle"></strong><span id="lightboxSub"></span></div>
+  </div>
+</div>
+
+<script src="assets/viewer.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
